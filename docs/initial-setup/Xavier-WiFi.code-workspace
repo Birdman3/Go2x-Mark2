@@ -1,0 +1,8 @@
+{
+    "folders": [
+        {
+            "name": "AGX Xavier · Wi-Fi · jetson",
+            "uri": "vscode-remote://ssh-remote+xavier-wifi/home/jetson"
+        }
+    ]
+}

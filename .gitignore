@@ -1,0 +1,26 @@
+# Local credentials and personal configuration
+.env
+.env.*
+!.env.example
+.ssh/
+*.pem
+*.key
+*.ppk
+
+# Jetson flash workspace, WSL disks and system images
+Linux_for_Tegra/
+*.tbz2
+*.vhdx
+*.img
+*.img.raw
+*.log
+*.bak
+
+# ROS 2 build outputs and local recordings
+build/
+install/
+log/
+*.db3
+*.mcap
+__pycache__/
+*.pyc
