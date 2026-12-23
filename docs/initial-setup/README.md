@@ -26,7 +26,7 @@
 
 ```text
 노트북 Wi-Fi                  공유기                 Xavier 유선 LAN
-192.168.0.3  ─── 무선 ───  192.168.0.1  ─── LAN ───  eth0 192.168.0.5
+<LAPTOP_IP>  ─── 무선 ───  <ROUTER_IP>  ─── LAN ───  eth0 <XAVIER_IP>
      └──────────────────────── SSH · TCP 22 ─────────────────────┘
 ```
 
@@ -42,17 +42,17 @@ ip route
 마지막으로 확인한 출력의 주요 두 줄은 다음과 같다.
 
 ```text
-eth0     UP      192.168.0.5/24
-l4tbr0   DOWN    192.168.55.1/24
+eth0     UP      <XAVIER_IP>/24
+l4tbr0   DOWN    <USB_IP>/24
 ```
 
-LAN으로 연결할 때는 `UP`인 유선 인터페이스의 주소에서 `/24`를 뺀다. 앞선 측정에서는 `eth1`에 `192.168.0.4`가 할당됐다. 포트를 바꾸거나 재부팅하면 다시 확인한다. `l4tbr0`는 USB용 브리지다. USB를 분리한 상태에서 `DOWN`이어도 LAN 접속에는 영향이 없다.
+LAN으로 연결할 때는 `UP`인 유선 인터페이스의 주소에서 `/24`를 뺀다. 앞선 측정에서는 `eth1`에 `<ETH1_IP>`가 할당됐다. 포트를 바꾸거나 재부팅하면 다시 확인한다. `l4tbr0`는 USB용 브리지다. USB를 분리한 상태에서 `DOWN`이어도 LAN 접속에는 영향이 없다.
 
-**노트북의 Windows PowerShell**에서 아래 명령으로 연결 경로를 확인한다. 다음 예시부터 `192.168.0.5`는 현재 Xavier 주소로 바꾼다.
+**노트북의 Windows PowerShell**에서 아래 명령으로 연결 경로를 확인한다. 다음 예시부터 `<XAVIER_IP>`는 현재 Xavier 주소로 바꾼다.
 
 ```powershell
 ipconfig
-Test-NetConnection 192.168.0.5 -Port 22
+Test-NetConnection <XAVIER_IP> -Port 22
 ```
 
 `TcpTestSucceeded`가 `True`이면 SSH 포트에 도달했다. 유선과 Wi-Fi가 동시에 연결돼 있다면 `InterfaceAlias`와 `SourceAddress`를 본다. 이 구성에서는 노트북 유선 주소로 시도할 때 시간 초과가 났고 Wi-Fi 주소로 연결했을 때 성공했다.
@@ -68,7 +68,7 @@ Test-NetConnection 192.168.0.5 -Port 22
 2. Windows PowerShell에서 직접 접속한다. 첫 연결에서는 화면에 나온 ED25519 지문과 Xavier의 `SHA256` 값을 대조하고 일치할 때만 `yes`를 입력한다. 다른 종류의 키가 표시되면 그 종류의 호스트 키를 확인한다. 비밀번호는 Xavier에서 만든 계정의 암호다. 터미널에 입력 문자가 표시되지 않아도 정상이다.
 
    ```powershell
-   ssh jetson@192.168.0.5
+   ssh jetson@<XAVIER_IP>
    ```
 
 3. 접속한 터미널에서 아래 명령을 실행한다. 이번 장비의 결과는 순서대로 `jetson`, `agx-xavier`, `aarch64`다. `exit`으로 PowerShell에 돌아온다.
@@ -86,7 +86,7 @@ Windows의 `%USERPROFILE%\.ssh\config` 파일에 다음 블록을 한 번만 추
 
 ```sshconfig
 Host xavier-wifi
-    HostName 192.168.0.5
+    HostName <XAVIER_IP>
     User jetson
     Port 22
     HostKeyAlias xavier-wifi
